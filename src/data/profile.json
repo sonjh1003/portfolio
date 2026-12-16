@@ -1,0 +1,32 @@
+{
+  "brand": "JAEHYUN SON",
+  "nav": [
+    { "label": "About", "target": "about" },
+    { "label": "Projects", "target": "projects" },
+    { "label": "Experience", "target": "experience" },
+    { "label": "Contact", "target": "contact" }
+  ],
+  "hero": {
+    "eyebrow": "AI · BACKEND DEVELOPER",
+    "headingLines": ["맡은 일은 끝까지 책임지는", "손재현입니다."],
+    "intro": "국립공주대학교 인공지능학부를 졸업하고, 연세대 AI 보안 연구실에서 멀티에이전트 보안을 연구했습니다. 프로그래머스 데브코스에서는 회원가입·로그인·로그아웃 등 회원 도메인과 Spring Security·JWT 기반 인증을 담당하고, FastAPI 추천 서버를 맡아 의류 이미지를 벡터 DB로 구축했습니다.",
+    "projectsButton": "프로젝트 보기",
+    "photo": "images/hero.jpg",
+    "photoAlt": "CISC-S 2025 포스터 앞에서 찍은 손재현 사진",
+    "badgeTitle": "CISC-S 2025 · 1저자",
+    "badgeText": "포스터 발표 현장"
+  },
+  "contact": {
+    "email": "ehjung1003@naver.com",
+    "github": "https://github.com/sonjh1003",
+    "githubLabel": "github.com/sonjh1003",
+    "eyebrow": "CONTACT",
+    "title": "함께 일할 기회를 기다리고 있습니다"
+  },
+  "stats": [
+    { "value": "2편", "label": "학술대회 논문 · 1저자, 공동 1저자" },
+    { "value": "−62.39%", "label": "제안 게이트웨이 요청당 CPU" },
+    { "value": "24,779건", "label": "추천 검색 결과와 연결한 상품 번호" },
+    { "value": "우수상", "label": "충남 생성형 AI 창업 아이디어 경진대회" }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "eyebrow": "EXPERIENCE",
+  "title": "걸어온 길",
+  "timeline": [
+    {
+      "date": "2026.04 – 2026.10",
+      "title": "연세대학교 정보대학원 AI 보안 연구실",
+      "desc": "연구원(인턴) · 멀티에이전트 보안 게이트웨이, 국가보안기술연구소 위탁과제(AI 보안위협 분석 및 보안대책 연구)",
+      "highlight": true
+    },
+    {
+      "date": "2026.02",
+      "title": "국립공주대학교 인공지능학부 졸업",
+      "desc": "2022.03 입학",
+      "highlight": false
+    },
+    {
+      "date": "2025.12 – 2026.02",
+      "title": "프로그래머스 데브코스 심화 수료",
+      "desc": "Spring AI와 MSA를 활용한 백엔드 개발 (K-Digital Training)",
+      "highlight": true
+    },
+    {
+      "date": "2025.09 – 2025.12",
+      "title": "산학캡스톤디자인",
+      "desc": "아이돌봄 매칭 서비스 · AI 모델 설계, 최종 발표",
+      "highlight": false
+    },
+    {
+      "date": "2025.01 – 2025.02",
+      "title": "University of Calgary 단기 어학연수",
+      "desc": "캐나다 · 국립공주대학교 지원, 약 1개월",
+      "highlight": false
+    },
+    {
+      "date": "2024.11 – 2025.06",
+      "title": "국립공주대학교 학부 연구",
+      "desc": "Text-to-Image 적대적 프롬프트 방어 · CISC-S 2025 1저자",
+      "highlight": true
+    },
+    {
+      "date": "2024.10",
+      "title": "충남 생성형 AI 활용 기술 창업 아이디어 경진대회 우수상",
+      "desc": "대화형 CCTV 탐색 기획, YOLO 탐지 실험으로 구현 가능성 확인",
+      "highlight": false
+    }
+  ],
+  "talk": {
+    "photo": "images/cisc-w-2026.jpg",
+    "photoAlt": "CISC-W 2026 구두 발표 현장",
+    "title": "CISC-W 2026 구두발표 · 공동 1저자",
+    "desc": "멀티 에이전트 시스템의 보안 위협 확산 방지를 위한 게이트웨이 통신 통제 기법"
+  },
+  "poster": {
+    "title": "CISC-S 2025 포스터 · 1저자",
+    "desc": "프롬프트 분리·합산 및 오토인코더 보정 기반 적대적 프롬프트 방어 프레임워크"
+  }
+}

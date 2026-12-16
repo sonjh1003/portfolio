@@ -1,0 +1,30 @@
+{
+  "eyebrow": "STACK",
+  "title": "기술 스택",
+  "legendStrong": "가장 자신 있음",
+  "legendUsed": "프로젝트에서 사용",
+  "strong": ["Python", "Spring Security", "OAuth2 · JWT", "PyTorch", "CLIP", "Codex"],
+  "groups": [
+    {
+      "title": "Backend",
+      "items": ["Java", "Spring Boot", "Spring Security", "JPA", "OAuth2 · JWT", "FastAPI"],
+      "desc": "Spring으로 MSA 인증 API를, FastAPI로 AI 추천 API를 만들었습니다."
+    },
+    {
+      "title": "AI · LLM",
+      "items": ["Python", "PyTorch", "CLIP", "LightGBM", "EasyOCR", "Deep Agents"],
+      "desc": "Transformer VAE 학습과 예측·문서 판별 모델, 에이전트 프롬프트를 설계했습니다."
+    },
+    {
+      "title": "Data",
+      "items": ["MySQL", "Chroma DB", "AWS S3"],
+      "desc": "임베딩과 메타데이터를 함께 저장해 검색 결과를 상품과 바로 연결했습니다."
+    },
+    {
+      "title": "Infra · Tools",
+      "items": ["Git/GitHub", "Docker", "Nginx", "Swagger", "Codex"],
+      "desc": "이슈·브랜치 단위로 협업하고, 추천 서버를 Docker로 실행했습니다."
+    }
+  ],
+  "marquee": ["Java", "Spring Boot", "Spring Security", "FastAPI", "Python", "PyTorch", "CLIP", "Chroma DB", "MySQL", "AWS S3", "Docker", "Nginx", "JWT", "Deep Agents", "LightGBM", "Codex"]
+}

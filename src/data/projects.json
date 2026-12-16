@@ -1,0 +1,224 @@
+{
+  "eyebrow": "PROJECTS",
+  "title": "프로젝트",
+  "hint": "카드를 누르면 문제 → 해결 과정 → 결과를 볼 수 있어요",
+  "items": [
+    {
+      "id": "devcourse",
+      "num": "01",
+      "tag": "백엔드 · AI 연동",
+      "period": "2025.12 – 2026.02",
+      "title": "의류 이커머스 AI 추천 서비스",
+      "sub": "프로그래머스 데브코스 심화 팀 프로젝트 · 4명",
+      "summary": "Spring Boot MSA 쇼핑몰에서 회원·인증과 이미지 기반 AI 추천 API를 맡았습니다.",
+      "oneLine": "처음 접한 Java로 팀에서 가장 어렵다고 꼽힌 인증 기능을 끝까지 구현했고, AI 추천 기능을 별도 FastAPI 서버로 만들어 Spring 서비스와 연결했습니다.",
+      "highlight": "장바구니 상품 사진 1장 → 비슷한 상품 4개 응답",
+      "cover": "",
+      "coverFit": "cover",
+      "coverBg": "#0B1220",
+      "flow": ["착용 사진", "옷만 자르기", "FashionCLIP 벡터", "Chroma DB", "상품 4개"],
+      "tech": ["Java", "Spring Boot", "Spring Security", "JPA", "OAuth2", "JWT", "FastAPI", "PyTorch", "YOLOS", "FashionCLIP", "Chroma DB", "MySQL", "AWS S3", "Docker", "Swagger", "pytest"],
+      "meta": [
+        { "label": "기간", "value": "2025.12.22 – 2026.02.27" },
+        { "label": "인원", "value": "4명" },
+        { "label": "맡은 역할", "value": "회원·인증, AI 추천 서버" },
+        { "label": "구조", "value": "Spring Cloud Gateway + Eureka MSA, FastAPI 추천 서버" }
+      ],
+      "metrics": [
+        { "value": "4개", "label": "사진 1장으로 돌려주는 비슷한 상품 수" },
+        { "value": "24,779개", "label": "Chroma DB에 저장한 옷 이미지 임베딩 · 모두 쇼핑몰 상품 번호와 연결" }
+      ],
+      "problemTitle": "프로젝트 목적",
+      "problem": "장바구니에 담은 옷과 비슷한 상품을 사진으로 찾아 추천해 주는 의류 쇼핑몰을 Spring Boot MSA로 구현한 4인 팀 프로젝트입니다. 회원가입·로그인부터 장바구니·결제·판매자 정산까지 쇼핑몰의 기본 흐름을 서비스별로 나눠 만들고, 추천 기능은 별도 FastAPI 서버로 붙였습니다. 저는 회원·인증과 AI 추천 서버를 맡았습니다.",
+      "gallery": [
+        { "src": "images/devcourse-flowchart.png", "caption": "서비스 Flow Chart: 회원가입부터 결제·정산까지의 사용자 흐름", "wide": true },
+        { "src": "images/devcourse-requirements.png", "caption": "요구사항 명세서: 쇼핑몰 기능 37개를 7개 영역으로 나눈 기능 정의", "wide": false },
+        { "src": "images/devcourse-erd.png", "caption": "초기 ERD: 회원 테이블 중심의 데이터 구조 (MSA 전환 후 변경은 구현 과정 1번)", "wide": false }
+      ],
+      "image": "",
+      "imageCaption": "",
+      "roles": [
+        { "title": "인증 · 회원", "items": ["Spring Security 설정", "회원가입·로그인, Google OAuth2", "JWT 발급·재발급·로그아웃"] },
+        { "title": "AI 추천 API", "items": ["추천 모델 조사·선정", "FastAPI 추천 서버와 벡터 DB 구축", "예외 응답 표준화와 pytest"] },
+        { "title": "기획 · 문서화", "items": ["요구사항 명세서", "서비스 Flow Chart", "Swagger 문서화"] }
+      ],
+      "stepsTitle": "구현 과정",
+      "stepLabels": ["AS-IS", "CHALLENGE", "TO-BE"],
+      "steps": [
+        {
+          "title": "MSA 전환에 맞춘 계좌 데이터 모델",
+          "first": "초기 ERD에서는 계좌·주문·결제·장바구니가 모두 회원 번호를 외래키로 참조했고, 계좌 엔티티도 회원 엔티티를 @OneToOne으로 직접 참조했습니다. MSA로 바뀌며 회원과 계좌가 서로 다른 서비스 DB에 놓였습니다.",
+          "second": "Account(계좌)·DepositCharge(예치금 충전) 엔티티에서 회원 객체 참조를 없애고 memberId만 저장하게 바꿨습니다. 내역을 조회할 때는 내역 ID와 함께 memberId 일치도 확인하게 했습니다.",
+          "third": "결제 서비스가 회원 DB 없이 memberId만으로 계좌를 관리하고, 다른 회원의 내역은 ID를 알아도 조회되지 않습니다.",
+          "refs": [
+            { "label": "PR #101 계좌에서 회원 객체 참조를 끊은 코드", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_BE/pull/101/files" }
+          ]
+        },
+        {
+          "title": "JWT 인증과 토큰 관리",
+          "first": "토큰 검증 메서드가 성공 여부만 돌려줘 만료인지 위조인지 알 수 없었고, 로그아웃한 뒤에도 Refresh 토큰으로 Access 토큰을 다시 받을 수 있었습니다.",
+          "second": "JwtExceptionFilter에서 만료·서명 위조·형식 오류를 나눠 TOKEN_EXPIRED, TOKEN_INVALID_SIGNATURE 같은 코드로 401을 응답했습니다. 로그아웃한 Refresh 토큰은 블랙리스트에 올리고, 재발급 때 블랙리스트·서명·DB에 저장된 토큰 일치를 차례로 확인했습니다.",
+          "third": "프론트엔드가 응답 코드만 보고 재발급할지 다시 로그인시킬지 판단하고, 로그아웃한 Refresh 토큰은 다시 쓸 수 없습니다.",
+          "refs": [
+            { "label": "PR #115 JWT 필터 예외·401/403 처리", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_BE/pull/115/files" },
+            { "label": "토큰 재발급(블랙리스트 확인) 코드", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_BE/blob/HEAD/user-service/src/main/java/io/codebuddy/userservice/domain/auth/token/service/TokenRefreshService.java" }
+          ]
+        },
+        {
+          "title": "OAuth2 로그인 중복 계좌 생성",
+          "first": "Google 로그인 때 회원 조회와 생성을 orElseGet() 안에서 한 번에 처리해, 기존 회원도 로그인할 때마다 계좌 생성 요청이 다시 나갔습니다.",
+          "second": "isNewMember로 신규 여부를 먼저 나눠 신규 회원일 때만 계좌를 만들고, 계좌 생성이 실패해도 로그인은 막히지 않게 경고 로그를 남겼습니다. (PR #259)",
+          "third": "다시 로그인해도 계좌가 중복 생성되지 않습니다. 서비스 사이 호출이 실패했을 때 데이터를 되돌리는 처리는 남은 과제로 두었습니다.",
+          "refs": [
+            { "label": "PR #259 신규 회원일 때만 계좌를 만드는 코드", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_BE/pull/259/files" }
+          ]
+        },
+        {
+          "title": "사진 속 옷만 잘라 비교하기",
+          "first": "착용 사진에는 얼굴·배경·다른 옷이 함께 있어, 사진 전체로 비교하면 옷과 상관없는 특징까지 섞였습니다.",
+          "second": "YOLOS로 카테고리에 맞는 옷 영역만 잘라 FashionCLIP으로 임베딩하고, 상의·하의 컬렉션을 나눠 같은 카테고리 안에서만 검색했습니다.",
+          "third": "장바구니 상품 사진 1장으로 같은 종류의 비슷한 옷을 찾고, 상품별로 묶어 상위 4개를 돌려줍니다.",
+          "refs": [
+            { "label": "옷 자르기·임베딩 저장 스크립트", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_AI/blob/ecc0a5cf7000797974ce52c6e846522675522f41/recommend_model/scripts/fashion_crop_embedder.py#L196-L261" }
+          ]
+        },
+        {
+          "title": "찾은 사진을 쇼핑몰 상품 번호와 연결하기",
+          "first": "AI Hub 원본에는 사진과 라벨 JSON만 있고 쇼핑몰 상품 번호가 없었습니다. 상품 번호는 상품 DB에 등록할 때 매겨져, 비슷한 사진을 찾아도 어떤 상품인지 알려 줄 수 없었습니다.",
+          "second": "라벨 JSON의 사진 정보로 상품 DB에 상품을 등록해 번호를 받고, 그 번호를 모든 라벨 JSON에 추가했습니다. Chroma DB 메타데이터에는 라벨 JSON의 S3 경로를 넣었습니다.",
+          "third": "Chroma DB에 저장한 이미지 임베딩 24,779개가 모두 상품 번호와 연결돼, 비슷한 벡터를 찾으면 그 JSON에서 바로 상품 번호를 읽어 Spring 서비스에 돌려줍니다.",
+          "refs": [
+            { "label": "메타데이터에 JSON 경로를 넣는 스크립트", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_AI/blob/ecc0a5cf7000797974ce52c6e846522675522f41/recommend_model/scripts/json_key_insert_meta.py" },
+            { "label": "JSON에서 상품 번호를 꺼내는 코드", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_AI/blob/198beb67a77c83a797a8f8e409df9c96d28f1852/recommend_model/app/services/recommend_service.py#L104-L127" }
+          ]
+        },
+        {
+          "title": "추천 서버 예외 처리 표준화",
+          "first": "FastAPI 기본 에러 응답은 예외마다 형식이 달라, 추천 서버를 부르는 Spring 쪽에서 실패 원인을 구분하기 어려웠습니다.",
+          "second": "AppError(code, status_code, message, detail)를 표준 예외로 두고, 전역 핸들러로 모든 실패를 같은 형식으로 응답했습니다. 잘못된 이미지 주소·지원하지 않는 카테고리·S3 조회 실패·Chroma 검색 실패를 pytest로 확인했습니다.",
+          "third": "호출하는 쪽이 code 값만 보고 실패 원인을 구분합니다.",
+          "refs": [
+            { "label": "전역 예외 핸들러 코드", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_AI/blob/198beb67a77c83a797a8f8e409df9c96d28f1852/recommend_model/app/exception/handlers.py" },
+            { "label": "pytest 테스트 코드", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_AI/tree/198beb67a77c83a797a8f8e409df9c96d28f1852/recommend_model/tests" }
+          ]
+        }
+      ],
+      "table": null,
+      "codex": null,
+      "learned": [
+        "요구사항 명세서와 Flow Chart를 쓰며, 팀원마다 다른 이해를 하나로 맞추는 일이 개발보다 먼저라는 것을 배웠습니다.",
+        "AI 기능을 별도 서버로 둘 때는 호출하는 쪽이 다루기 쉬운 응답 형식과 실패 처리가 중요하다는 것을 배웠습니다.",
+        "코드를 작성하며 리팩토링이 필요하다는 피드백을 받았고, 이를 반영하며 동작하는 코드를 넘어 구조를 다듬는 작업이 중요하다는 것을 배웠습니다."
+      ],
+      "links": [
+        { "label": "백엔드 저장소", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_BE" },
+        { "label": "AI 추천 서버 저장소", "href": "https://github.com/prgrms-be-adv-devcourse/beadv3_3_CodeBuddy_AI" }
+      ]
+    },
+    {
+      "id": "gateway",
+      "num": "02",
+      "tag": "AI 보안 연구",
+      "period": "2026.04 – 2026.10",
+      "title": "멀티에이전트 보안 게이트웨이",
+      "sub": "연세대학교 AI 보안 연구실 · CISC-W 2026 공동 1저자 구두발표",
+      "summary": "에이전트 하나의 위협이 번지지 않게 게이트웨이를 두고, 그 게이트웨이에 부담이 몰리지 않는 토큰 구조를 제안했습니다.",
+      "oneLine": "보안 판단은 에이전트 그룹 안에서 끝내고, 게이트웨이는 토큰에 담긴 이상 상태만 확인하게 했습니다.",
+      "highlight": "게이트웨이 CPU −62.39% · 메모리 −92.26%",
+      "cover": "images/gateway-architecture.png",
+      "coverFit": "contain",
+      "coverBg": "#FFFFFF",
+      "flow": [],
+      "tech": ["Python", "LangChain Deep Agents", "Nginx + njs", "JWT (HS256)", "agentgateway", "LlamaFirewall", "Docker", "Codex"],
+      "meta": [
+        { "label": "기간", "value": "2026.04 – 2026.10" },
+        { "label": "인원", "value": "학부연구생 3명" },
+        { "label": "맡은 역할", "value": "논문 작성 및 발표, 전반적인 연구 과정 주도" },
+        { "label": "구현", "value": "Codex 활용, 설계·판단은 직접" }
+      ],
+      "metrics": [],
+      "problemTitle": "문제",
+      "problem": "OWASP Agentic 위협 ASI08 연쇄적 실패에서 출발했습니다. 멀티에이전트에서는 에이전트 하나에서 생긴 위협이 다른 에이전트뿐 아니라 외부 서비스에까지 피해를 줄 수 있습니다.",
+      "gallery": [],
+      "image": "images/gateway-architecture.png",
+      "imageCaption": "제안 구조: 게이트웨이는 토큰의 group_id·incident 값만 확인해 이상 그룹의 외부 요청을 차단",
+      "roles": [
+        { "title": "문제 정의", "items": ["OWASP ASI08에서 문제 출발", "선행 연구 조사"] },
+        { "title": "설계", "items": ["게이트웨이와 토큰 구조 설계", "에이전트 역할·프롬프트 설계"] },
+        { "title": "실험 · 발표", "items": ["외부 서비스 1·2·3개 호출 시나리오 설계·측정", "논문 작성과 구두 발표"] }
+      ],
+      "stepsTitle": "문제를 풀어 간 과정",
+      "stepLabels": ["문제", "판단", "결과"],
+      "steps": [
+        {
+          "title": "중앙 통제 지점 두기",
+          "first": "한 에이전트의 위협이 다른 에이전트와 외부 서비스로 연쇄적으로 번질 수 있습니다.",
+          "second": "여러 에이전트를 관리할 중앙 통제 지점이 필요하다고 보고, 게이트웨이가 보안 정책을 다루게 했습니다.",
+          "third": "모든 외부 요청이 게이트웨이를 지나고, Docker 네트워크를 나눠 우회 경로를 막았습니다.",
+          "refs": []
+        },
+        {
+          "title": "스스로 찾은 한계: 과부하",
+          "first": "보안 판단이 모두 게이트웨이에 몰리면 과부하로 시스템 사용성이 떨어질 수 있습니다.",
+          "second": "판단은 그룹 안에서 끝내고, 결과(incident)를 JWT에 담아 게이트웨이는 그 값만 확인하게 했습니다.",
+          "third": "incident가 true면 같은 그룹의 외부 요청을 HTTP 423으로 막아 격리합니다.",
+          "refs": []
+        },
+        {
+          "title": "재현 가능한 비교",
+          "first": "실제 LLM은 같은 요청에도 도구 호출 순서가 달라져 비교가 흔들립니다.",
+          "second": "OpenAI API 형식으로 응답하는 서버로 시나리오마다 같은 도구 호출이 나오게 했습니다.",
+          "third": "외부 서비스 1·2·3개 호출 시나리오마다 요청 10개씩 5번 보내 잰 평균으로 agentgateway와 비교했습니다.",
+          "refs": []
+        }
+      ],
+      "table": {
+        "title": "결과",
+        "note": "외부 서비스 1·2·3개 호출 시나리오, 시나리오마다 요청 10개씩 5번 보내 잰 평균",
+        "headers": ["지표", "기존 (agentgateway)", "제안 (Nginx + njs)", "감소율"],
+        "rows": [
+          ["게이트웨이 CPU (ms/요청)", "6.267", "2.357", "62.39%"],
+          ["게이트웨이 메모리 (MiB)", "53.261", "4.120", "92.26%"],
+          ["전체 메모리 (MiB)", "223.128", "186.130", "16.58%"],
+          ["전체 처리시간 (ms)", "51.059", "48.175", "5.65%"],
+          ["전체 CPU (ms/요청)", "38.353", "36.567", "4.66%"]
+        ]
+      },
+      "codex": {
+        "title": "AI 코딩 도구(Codex)와 만들며 직접 바로잡은 지점",
+        "note": "Codex에는 환경 구성 코드와 반복 측정 스크립트를 맡기고, 결과를 검토하다 방향을 바꾼 곳은 이렇습니다.",
+        "items": [
+          {
+            "title": "요청이 처음 도착하는 곳",
+            "result": "사용자 요청이 게이트웨이를 거쳐 LLM에 먼저 전달되는 경로로 구성됨",
+            "judgment": "설계한 구조에서는 상위 에이전트가 요청을 받아 LLM 호출과 위임을 조정하므로, 요청이 상위 에이전트에 먼저 전달되어야 함",
+            "quote": "사용자 요청은 상위 에이전트로 바로 보내고, 게이트웨이는 LLM·외부 API를 호출할 때만 거치게 수정해줘.",
+            "outcome": ""
+          },
+          {
+            "title": "무엇을 시간으로 잴지",
+            "result": "처리 시간 측정 기준이 상위 에이전트의 처리 시작부터 답변 생성까지만 재도록 구성됨",
+            "judgment": "비교하려던 것은 사용자가 요청하고 답을 받을 때까지의 시간이므로, 측정 기준 수정을 요청함",
+            "quote": "시간은 사용자가 프롬프트를 넣는 순간부터 최종 답변을 받는 순간까지 재야 해.",
+            "outcome": ""
+          },
+          {
+            "title": "정책을 누가 실행하는가",
+            "result": "범용 게이트웨이에 검사기를 조합하는 구조로 구성됨. 어떤 검사기를 쓰느냐에 따라 처리시간이 6,503ms에서 357ms까지 바뀜",
+            "judgment": "검사기에 따라 결과가 흔들리므로, 에이전트 보안 정책을 실행하도록 설계된 게이트웨이를 비교 기준으로 삼아야 함",
+            "quote": "검사기를 붙이지 말고, 에이전트 보안 정책을 실행하도록 설계된 게이트웨이를 찾아줘.",
+            "outcome": "agentgateway로 교체해, 검사 서버 없이 설정 파일만으로 구성함"
+          }
+        ]
+      },
+      "learned": [
+        "지표를 통해 문제를 발견하고 그 원인을 찾아가며 실험을 올바른 방향으로 이끄는 태도를 갖게 되었습니다.",
+        "AI 코딩 도구가 코드를 짜고 실행해 주더라도, 그 결과가 내가 세운 목적과 방향에 맞는지 스스로 판단해야 좋은 결과물을 낼 수 있다는 것을 배웠습니다.",
+        "실험 코드를 살펴보며 에이전트가 어떤 흐름으로 동작하는지 가볍게라도 알게 되었고, 이를 계기로 에이전트에 더 관심을 갖게 되었습니다."
+      ],
+      "links": [
+        { "label": "실험 코드 (GitHub)", "href": "https://github.com/sonjh1003/cisc_multiagent" }
+      ]
+    }
+  ]
+}
