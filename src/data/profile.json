@@ -8,7 +8,7 @@
   ],
   "hero": {
     "eyebrow": "AI · BACKEND DEVELOPER",
-    "headingLines": ["맡은 일은 끝까지 책임지는", "손재현입니다."],
+    "headingLines": ["안녕하세요, 여기는", "손재현의 포트폴리오 페이지입니다."],
     "intro": "국립공주대학교 인공지능학부를 졸업하고, 연세대 AI 보안 연구실에서 멀티에이전트 보안을 연구했습니다. 프로그래머스 데브코스에서는 회원가입·로그인·로그아웃 등 회원 도메인과 Spring Security·JWT 기반 인증을 담당하고, FastAPI 추천 서버를 맡아 의류 이미지를 벡터 DB로 구축했습니다.",
     "projectsButton": "프로젝트 보기",
     "photo": "images/hero.jpg",

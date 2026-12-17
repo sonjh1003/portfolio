@@ -97,6 +97,7 @@ export default function ProjectDetail() {
 
         <div>
           <h2 className="dh2 mb16">{p.stepsTitle}</h2>
+          {p.stepsNote && <p className="steps-note">{p.stepsNote}</p>}
           <div className="steps">
             {p.steps.map((s, i) => (
               <div key={s.title} className="lift step">
@@ -193,14 +194,18 @@ export default function ProjectDetail() {
               ))}
             </div>
           </div>
-          <div className="foot-links">
-            <h2 className="foot-h">링크</h2>
-            {p.links.map((l) => (
-              <a key={l.href} className="lift link-box" href={l.href} target="_blank" rel="noreferrer">
-                {l.label} ↗
-              </a>
-            ))}
-          </div>
+          {/* 링크가 없고 noLinkText도 비어 있으면 링크 칸 자체를 숨긴다 */}
+          {(p.links.length > 0 || p.noLinkText) && (
+            <div className="foot-links">
+              <h2 className="foot-h">링크</h2>
+              {p.links.map((l) => (
+                <a key={l.href} className="lift link-box" href={l.href} target="_blank" rel="noreferrer">
+                  {l.label} ↗
+                </a>
+              ))}
+              {p.links.length === 0 && <div className="no-link">{p.noLinkText}</div>}
+            </div>
+          )}
         </div>
 
         <div className="pager">

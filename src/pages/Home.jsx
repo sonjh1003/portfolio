@@ -112,7 +112,9 @@ function Overview() {
             <span className="pill-accent">{c.tag}</span>
             <h3>{c.title}</h3>
             <p>{c.body}</p>
-            {c.highlight && <div className="ov-highlight">{c.highlight}</div>}
+            {c.highlights.map((h) => (
+              <div key={h} className="ov-highlight">{h}</div>
+            ))}
             {c.evidenceUrl && (
               <a className="lift evidence" href={c.evidenceUrl} target="_blank" rel="noreferrer">
                 근거: {c.evidenceLabel} ↗
