@@ -317,7 +317,7 @@
       "summary": "돌봄 선생님과 보호자를 잇는 서비스에서 재매칭 확률 예측과 자격증 문서 판별 모델을 맡았습니다.",
       "oneLine": "후기를 수치화해 재매칭 가능성을 예측하는 모델과, 보육 자격증 문서를 자동으로 판별하는 모델을 설계·구현했습니다.",
       "highlight": "재매칭 예측 R² 0.8925 (합성 데이터 기준)",
-      "cover": "images/capstone-review.png",
+      "cover": "images/capstone-review.jpg",
       "coverFit": "cover",
       "coverBg": "#FFFFFF",
       "flow": [],
@@ -335,7 +335,7 @@
       "problemTitle": "문제",
       "problem": "보호자가 선생님을 다시 고를 때 후기를 숫자로 비교할 기준이 없었고, 선생님이 올린 자격증이 실제 보육 관련 문서인지 확인하기 어려웠습니다.",
       "gallery": [],
-      "image": "images/capstone-review.png",
+      "image": "images/capstone-review.jpg",
       "imageCaption": "서비스의 상세 후기 화면: 평가 5항목과 후기 텍스트가 재매칭 예측의 입력이 됩니다",
       "roles": [
         { "title": "재매칭 예측", "items": ["모델 아이디어·설계", "합성 시계열 데이터셋 구축"] },
